@@ -18,14 +18,36 @@ This repo includes a real 8:00 AM phone delivery screenshot from the RootlyClaw 
 ## Prerequisites
 
 - OpenClaw is installed and running.
-- Python 3 is available.
+- Python 3 is available on the host or in the sandbox image.
 - For live Rootly data, you have a Rootly API key.
 - For Slack delivery, Slack is already connected in OpenClaw.
+
+If you run OpenClaw in a sandboxed container, make sure that container includes `python3`. OpenClaw sandboxing provides isolation, not a built-in Python runtime for skills.
 
 ## Install
 
 ClawHub:
-- Install the skill into your OpenClaw workspace.
+- Install the ClawHub CLI if you do not have it yet:
+
+```bash
+npm i -g clawhub
+```
+
+or
+
+```bash
+pnpm add -g clawhub
+```
+
+- Install the skill:
+
+```bash
+clawhub install rootly-morning-brief
+```
+
+- Start a new OpenClaw session so the skill is picked up.
+
+By default, `clawhub` installs into `./skills` under your current working directory. If an OpenClaw workspace is configured, it falls back to that workspace and OpenClaw loads the skill from `<workspace>/skills`.
 
 Manual install:
 - Copy this folder to `~/.openclaw/workspace/skills/rootly-morning-brief`
