@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Secrets/env
+.env
+.env.*
+*.env
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local logs/temp
+*.log
+tmp/
